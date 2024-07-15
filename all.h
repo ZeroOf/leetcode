@@ -15,6 +15,8 @@
 #include <stack>
 #include <bitset>
 #include <gtest/gtest.h>
+#include <unordered_set>
+
 #include "util/util.h"
 
 using namespace std;
