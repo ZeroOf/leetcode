@@ -1,44 +1,40 @@
 #include <all.h>
 
 namespace three_sum_closest {
-
-//leetcode submit region begin(Prohibit modification and deletion)
+// leetcode submit region begin(Prohibit modification and deletion)
 class Solution {
  public:
-  int threeSumClosest(vector<int> &nums, int target) {
-    if (nums.size() < 3) {
-      return 0;
-    }
-    std::sort(nums.begin(), nums.end());
-    int closest = nums[0] + nums[1] + nums[2];
-    for (int first = 0; first < nums.size() - 2; ++first) {
-      // after start from first of a group of same numbers, has travel all possible combination of it,
-      // so next time, we start from the next different number
-      if (first > 0 && nums[first] == nums[first - 1]) {
+  int threeSumClosest(vector<int>& nums, int target) {
+    ranges::sort(nums);
+    const int count = nums.size();
+    int i = 0, j = 1, k = nums.size() - 1;
+
+    int res = target;
+    vector<int>::iterator equel_greater = nums.end();
+    for (; i < count - 2; ++i) {
+      if (i > 0 && nums[i - 1] == nums[i]) [[unlikely]] {
         continue;
       }
-      int second = first + 1, third = nums.size() - 1;
-      while (second < third) {
-        int sum = nums[first] + nums[second] + nums[third];
-        if (sum == target) {
-          return sum;
-        }
-        if (abs(target - sum) < abs(target - closest)) {
-          closest = sum;
-        }
-        if (sum > target) {
-          --third;
+      for (j = i + 1; j < k; ++j) {
+        res = target - nums[i] - nums[j];
+
+        if (count == k) [[unlikely]] {
+          equel_greater = lower_bound(nums.begin() + j, nums.end(), res);
         } else {
-          ++second;
+          equel_greater =
+              lower_bound(nums.begin() + j, nums.begin() + k + 1, res);
+        }
+        if (nums.end() == equel_greater) {
+          break;
         }
       }
     }
-    return closest;
+
+    return 0;
   }
 };
-//leetcode submit region end(Prohibit modification and deletion)
-
-}
+// leetcode submit region end(Prohibit modification and deletion)
+}  // namespace three_sum_closest
 
 TEST(threeSumClosest, demo) {
   three_sum_closest::Solution s;

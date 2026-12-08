@@ -22,13 +22,23 @@ bool ListNode::operator==(const ListNode &rhs) const {
   return true;
 }
 
-ListNode *CreateList(vector<int> nums) {
+template<typename container>
+ListNode *CreateList(container &&nums) {
   auto pEnd = nums.rbegin();
   auto head = new ListNode(*pEnd);
   for (auto iEnd = pEnd + 1; iEnd != nums.rend(); ++iEnd) {
     head = new ListNode(*iEnd, head);
   }
   return head;
+}
+
+
+ListNode *CreateList(vector<int> &&nums) {
+  return CreateList<vector<int>>(std::forward<vector<int>>(nums));
+}
+
+ListNode *CreateList(vector<int> &nums) {
+  return CreateList<vector<int>>(std::forward<vector<int>>(nums));
 }
 
 bool operator==(const TreeNode &lhs, const TreeNode &rhs) noexcept {
@@ -41,6 +51,7 @@ bool operator==(const TreeNode &lhs, const TreeNode &rhs) noexcept {
   }
   return false;
 }
+
 
 BinaryTree::BinaryTree(const string &data) {
   root_ = deserialize(data);

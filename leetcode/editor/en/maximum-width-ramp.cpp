@@ -1,0 +1,15 @@
+#include <all.h>
+
+//leetcode submit region begin(Prohibit modification and deletion)
+class Solution {
+ public:
+  int maxWidthRamp(vector<int> &nums) {
+
+  }
+};
+//leetcode submit region end(Prohibit modification and deletion)
+
+
+TEST(maximum_width_ramp, demo) {
+  Solution solution;
+}
